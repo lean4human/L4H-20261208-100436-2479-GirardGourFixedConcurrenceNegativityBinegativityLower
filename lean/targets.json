@@ -24,6 +24,30 @@
           "value": "该不等式给出每组可行的负性和并发度对应的两量子比特态双重负性的精确最小值。"
         }
       },
+      "review": {
+        "boundary_cases": "Positive negativity includes pure entangled states and both feasible boundary curves. At the separable origin the quotient has continuous value zero.",
+        "correspondence": {
+          "conclusion": "For each state with ν = N(ρ) > 0 and c = C(ρ), the published lower expression bounds N₂(ρ) from below.",
+          "correspondence": "The frozen manuscript and Lean formula use the same normalization, both measures of the same state, and the coefficient ν of Eq. (9). Eq. (11) and direct evaluation of (B2) at p_max verify the factor.",
+          "definitions": "Finite-dimensional two-qubit density matrices, partial transpose on the second subsystem, spectral negative parts, and the standard finite convex roof of pure-state concurrence.",
+          "hypotheses": "The entire positive-negativity domain is quantified through the density matrix. The feasible pairs of Eq. (5) are consequences of these definitions.",
+          "reviewer": "site-review-bxV1ktIrVwvn3ldwWgBYzpXVJDs3uVpY5IWB0wn6sZM",
+          "scope": "The universal lower inequality of the two-sided conjecture. The appendix equality states are established context for the minimum interpretation.",
+          "source_statement": "Mark W. Girard and Gilad Gour, The binegativity of two qubits, arXiv:1701.02724v3, p. 3, left inequality of Eq. (9) and the following paragraph."
+        },
+        "dependencies": "The frozen file imports Mathlib for its matrix order and negative part. The domain and equality background come from Eqs. (5), (10)–(11), and (B1)–(B2).",
+        "domains": "Complex two-qubit density matrices and real values of concurrence, negativity and binegativity.",
+        "evidence": {
+          "audit_sha256": "ca8f8fcd63fcd9f4cb48a52ceb57148e4d6258945901dac772e6efb188ef6a15",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9c918d1af67a08616717732f7dbf5bf5efe78fab6ad6bba56332373c2fd63053"
+        },
+        "nonvacuity": "Eq. (11) gives an explicit positive-negativity equality state. The Appendix B construction reaches equality throughout the positive feasible domain.",
+        "preparer": "site-publication-02b7258ef0c6adb3c458874ac235c96ddcf8a560",
+        "reviewer": "site-review-bxV1ktIrVwvn3ldwWgBYzpXVJDs3uVpY5IWB0wn6sZM",
+        "source_sha256": "74ed8d409c54b3346392d7bbd49a8f6ae1061c3126a793b22b84d0944fbaa7b8",
+        "target_digest": "c8b7f5e1c86f151b51ca6bf62033d95d3e465316c91cf5aa23d5c833f7c8ef77"
+      },
       "source": {
         "authors": [
           "Mark W. Girard",
@@ -35,7 +59,7 @@
         "revision": "02b7258ef0c6adb3c458874ac235c96ddcf8a560",
         "sha256": "74ed8d409c54b3346392d7bbd49a8f6ae1061c3126a793b22b84d0944fbaa7b8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c8b7f5e1c86f151b51ca6bf62033d95d3e465316c91cf5aa23d5c833f7c8ef77"
     }
   }
