@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$\\rho$ is a positive semidefinite, trace-one operator on $\\mathbb{C}^2\\otimes\\mathbb{C}^2$.",
+      "id": "two_qubit_density",
+      "lean_fragment": "ρ.PosSemidef ∧ ρ.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a two-qubit density matrix $\\rho$, let $\\Gamma$ denote partial transposition on the second qubit and $X_-$ the positive semidefinite negative part of a Hermitian matrix $X$.",
+      "id": "partial_transpose",
+      "lean_fragment": "fun (i, j) (k, l) => ρ (i, l) (k, j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "N(\\rho)=2\\operatorname{Tr}[(\\rho^{\\Gamma})_-],\n\\qquad\nN_2(\\rho)=\\operatorname{Tr}[(\\rho^{\\Gamma})_-]+2\\operatorname{Tr}[(((\\rho^{\\Gamma})_-)^{\\Gamma})_-].",
+      "id": "negative_parts",
+      "lean_fragment": "let negative := (girardGourPartialTranspose ρ)⁻\n  negative.trace.re + 2 * ((girardGourPartialTranspose negative)⁻).trace.re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a unit vector $\\psi$, its pure-state concurrence is $2|\\psi_{00}\\psi_{11}-\\psi_{01}\\psi_{10}|$. The mixed-state concurrence $C(\\rho)$ is the infimum of the weighted average of this quantity over finite pure-state ensembles for $\\rho$.",
+      "id": "convex_roof_concurrence",
+      "lean_fragment": "sInf {s | ∃ (k : ℕ) (w : Fin k → ℝ) (ψ : Fin k → GirardGourQubitPair → ℂ),\n    (∀ i, 0 ≤ w i) ∧\n    (∀ i, ∑ x, ‖ψ i x‖ ^ 2 = 1) ∧\n    ρ = ∑ i, (w i : ℂ) • vecMulVec (ψ i) (star (ψ i)) ∧\n    s = ∑ i, w i * girardGourPureConcurrence (ψ i)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\nu\\frac{(c+\\nu)(\\nu+1)}{(c+\\nu)^2+2c(1-c)}\\le N_2(\\rho).",
+      "id": "equation_nine_left",
+      "lean_fragment": "let c := girardGourConcurrence ρ\n    let ν := girardGourNegativity ρ\n    0 < ν →\n      ν * ((c + ν) * (ν + 1)) / ((c + ν) ^ 2 + 2 * c * (1 - c))\n        ≤ girardGourBinegativity ρ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-02b7258ef0c6adb3c458874ac235c96ddcf8a560",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expresses the universal inequality on all positive-negativity states, using the original measure normalizations and the convex roof of concurrence.",
+      "credit": "Mark W. Girard and Gilad Gour proposed Eq. (9) in 2017 and supplied the equality family. Frank Verstraete, Koenraad Audenaert, Jeroen Dehaene and Bart De Moor established the bounds cited in Eq. (5).",
+      "motivation": "The conjecture asks for the exact lower envelope of binegativity at prescribed concurrence and negativity for two-qubit states.",
+      "statement": "For a two-qubit density matrix $\\rho$, let $\\Gamma$ denote partial transposition on the second qubit and $X_-$ the positive semidefinite negative part of a Hermitian matrix $X$. Use the negativity and binegativity\n\n$$\nN(\\rho)=2\\operatorname{Tr}[(\\rho^{\\Gamma})_-],\n\\qquad\nN_2(\\rho)=\\operatorname{Tr}[(\\rho^{\\Gamma})_-]+2\\operatorname{Tr}[(((\\rho^{\\Gamma})_-)^{\\Gamma})_-].\n$$\n\nFor a unit vector $\\psi$, its pure-state concurrence is $2|\\psi_{00}\\psi_{11}-\\psi_{01}\\psi_{10}|$. The mixed-state concurrence $C(\\rho)$ is the infimum of the weighted average of this quantity over finite pure-state ensembles for $\\rho$.\n\nWrite $c=C(\\rho)$ and $\\nu=N(\\rho)$. For every such $\\rho$ with $\\nu>0$, does the lower inequality conjectured in Eq. (9) hold?\n\n$$\n\\nu\\frac{(c+\\nu)(\\nu+1)}{(c+\\nu)^2+2c(1-c)}\\le N_2(\\rho).\n$$\n\nThe feasible pairs satisfy\n\n$$\n0\\le c\\le 1,\\qquad \\sqrt{(1-c)^2+c^2}-(1-c)\\le\\nu\\le c.\n$$\n\nThe appendix family attains the displayed bound for every feasible pair with $\\nu>0$. At the separable pair $(0,0)$ the quotient has continuous extension $0$, which equals the binegativity.",
+      "title": "Girard–Gour’s Two-Qubit Binegativity Lower Bound at Fixed Concurrence and Negativity"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题对所有负性为正的两量子比特密度矩阵陈述普适不等式，沿用原文的归一化和并发度的凸顶定义。",
+      "credit": "Mark W. Girard 与 Gilad Gour 于 2017 年提出式 (9) 并给出等号态族。Frank Verstraete、Koenraad Audenaert、Jeroen Dehaene 与 Bart De Moor 证明了式 (5) 所引的取值范围。",
+      "motivation": "该猜想确定同时给定并发度与负性时，两量子比特态双重负性的精确下界。",
+      "statement": "对两量子比特密度矩阵 $\\rho$，记 $\\Gamma$ 为对第二个量子比特作部分转置，$X_-$ 为厄米矩阵 $X$ 的半正定负部。定义负性 $N$ 与双重负性 $N_2$\n\n$$\nN(\\rho)=2\\operatorname{Tr}[(\\rho^{\\Gamma})_-],\n\\qquad\nN_2(\\rho)=\\operatorname{Tr}[(\\rho^{\\Gamma})_-]+2\\operatorname{Tr}[(((\\rho^{\\Gamma})_-)^{\\Gamma})_-].\n$$\n\n单位向量 $\\psi$ 的纯态 concurrence（并发度）为 $2|\\psi_{00}\\psi_{11}-\\psi_{01}\\psi_{10}|$。混合态的 $C(\\rho)$ 取 $\\rho$ 的所有有限纯态系综中该量的加权平均的下确界。\n\n记 $c=C(\\rho)$、$\\nu=N(\\rho)$。对每个满足 $\\nu>0$ 的 $\\rho$，式 (9) 猜想的左侧不等式是否成立？\n\n$$\n\\nu\\frac{(c+\\nu)(\\nu+1)}{(c+\\nu)^2+2c(1-c)}\\le N_2(\\rho).\n$$\n\n可行参数对满足\n\n$$\n0\\le c\\le 1,\\qquad \\sqrt{(1-c)^2+c^2}-(1-c)\\le\\nu\\le c.\n$$\n\n对于每个满足 $\\nu>0$ 的可行参数对，附录中的态族均能达到此下界。在可分态对应的 $(0,0)$ 处，左式连续延拓为 $0$，等于双重负性。",
+      "title": "Girard–Gour 猜想中同时固定并发度与负性的两量子比特双重负性下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-100436-2479-GirardGourFixedConcurrenceNegativityBinegativityLower",
+  "review_scope": {
+    "boundary_cases": "Positive negativity includes pure entangled states and both feasible boundary curves. At the separable origin the quotient has continuous value zero.",
+    "correspondence": {
+      "conclusion": "For each state with ν = N(ρ) > 0 and c = C(ρ), the published lower expression bounds N₂(ρ) from below.",
+      "correspondence": "The frozen manuscript and Lean formula use the same normalization, both measures of the same state, and the coefficient ν of Eq. (9). Eq. (11) and direct evaluation of (B2) at p_max verify the factor.",
+      "definitions": "Finite-dimensional two-qubit density matrices, partial transpose on the second subsystem, spectral negative parts, and the standard finite convex roof of pure-state concurrence.",
+      "hypotheses": "The entire positive-negativity domain is quantified through the density matrix. The feasible pairs of Eq. (5) are consequences of these definitions.",
+      "reviewer": "site-review-bxV1ktIrVwvn3ldwWgBYzpXVJDs3uVpY5IWB0wn6sZM",
+      "scope": "The universal lower inequality of the two-sided conjecture. The appendix equality states are established context for the minimum interpretation.",
+      "source_statement": "Mark W. Girard and Gilad Gour, The binegativity of two qubits, arXiv:1701.02724v3, p. 3, left inequality of Eq. (9) and the following paragraph."
+    },
+    "dependencies": "The frozen file imports Mathlib for its matrix order and negative part. The domain and equality background come from Eqs. (5), (10)–(11), and (B1)–(B2).",
+    "domains": "Complex two-qubit density matrices and real values of concurrence, negativity and binegativity.",
+    "nonvacuity": "Eq. (11) gives an explicit positive-negativity equality state. The Appendix B construction reaches equality throughout the positive feasible domain.",
+    "preparer": "site-publication-02b7258ef0c6adb3c458874ac235c96ddcf8a560",
+    "reviewer": "site-review-bxV1ktIrVwvn3ldwWgBYzpXVJDs3uVpY5IWB0wn6sZM",
+    "source_sha256": "74ed8d409c54b3346392d7bbd49a8f6ae1061c3126a793b22b84d0944fbaa7b8",
+    "target_digest": "c8b7f5e1c86f151b51ca6bf62033d95d3e465316c91cf5aa23d5c833f7c8ef77"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mark W. Girard",
+      "Gilad Gour"
+    ],
+    "locator": "arXiv:1701.02724v3, p. 3, left inequality of Eq. (9) and the adjoining text. Eq. (5) gives the feasible pairs. Eq. (11) and Appendix B, Eqs. (B1)–(B2), give attainment.",
+    "path": "README.md",
+    "prior_credit": "Girard and Gour posed Eq. (9) and gave the equality family in Appendices A–B. Theorem 2 of Verstraete, Audenaert, Dehaene and De Moor supplies the negativity–concurrence bounds cited in Eq. (5).",
+    "revision": "02b7258ef0c6adb3c458874ac235c96ddcf8a560",
+    "sha256": "74ed8d409c54b3346392d7bbd49a8f6ae1061c3126a793b22b84d0944fbaa7b8"
+  },
+  "source_digest": "74ed8d409c54b3346392d7bbd49a8f6ae1061c3126a793b22b84d0944fbaa7b8",
+  "sources": {
+    "README.md": {
+      "sha256": "74ed8d409c54b3346392d7bbd49a8f6ae1061c3126a793b22b84d0944fbaa7b8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.HermitianFunctionalCalculus\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Basic\n\nopen Matrix\nopen scoped ComplexOrder MatrixOrder\n\nabbrev GirardGourQubitPair := Fin 2 × Fin 2\nabbrev GirardGourTwoQubitMatrix := Matrix GirardGourQubitPair GirardGourQubitPair ℂ\n\n/-- Partial transpose on the second qubit. -/\ndef girardGourPartialTranspose (ρ : GirardGourTwoQubitMatrix) : GirardGourTwoQubitMatrix :=\n  fun (i, j) (k, l) => ρ (i, l) (k, j)\n\ndef girardGourIsDensity (ρ : GirardGourTwoQubitMatrix) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\n/-- Negativity with the normalization of Girard and Gour. -/\nnoncomputable def girardGourNegativity (ρ : GirardGourTwoQubitMatrix) : ℝ :=\n  2 * ((girardGourPartialTranspose ρ)⁻).trace.re\n\nnoncomputable def girardGourBinegativity (ρ : GirardGourTwoQubitMatrix) : ℝ :=\n  let negative := (girardGourPartialTranspose ρ)⁻\n  negative.trace.re + 2 * ((girardGourPartialTranspose negative)⁻).trace.re\n\nnoncomputable def girardGourPureConcurrence (ψ : GirardGourQubitPair → ℂ) : ℝ :=\n  2 * ‖ψ (0, 0) * ψ (1, 1) - ψ (0, 1) * ψ (1, 0)‖\n\n/-- The convex roof over finite pure-state ensembles. Taking the trace of\nthe decomposition of a density matrix gives that the weights sum to one. -/\nnoncomputable def girardGourConcurrence (ρ : GirardGourTwoQubitMatrix) : ℝ :=\n  sInf {s | ∃ (k : ℕ) (w : Fin k → ℝ) (ψ : Fin k → GirardGourQubitPair → ℂ),\n    (∀ i, 0 ≤ w i) ∧\n    (∀ i, ∑ x, ‖ψ i x‖ ^ 2 = 1) ∧\n    ρ = ∑ i, (w i : ℂ) • vecMulVec (ψ i) (star (ψ i)) ∧\n    s = ∑ i, w i * girardGourPureConcurrence (ψ i)}\n\n/-- Girard–Gour, arXiv:1701.02724v3, left inequality of Eq. (9).\nThe printed quotient has positive denominator on physical pairs with `ν > 0`.\nAt the separable origin it has continuous extension zero. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ρ : GirardGourTwoQubitMatrix, girardGourIsDensity ρ →\n    let c := girardGourConcurrence ρ\n    let ν := girardGourNegativity ρ\n    0 < ν →\n      ν * ((c + ν) * (ν + 1)) / ((c + ν) ^ 2 + 2 * c * (1 - c))\n        ≤ girardGourBinegativity ρ\n",
+    "state": "preparing",
+    "target_digest": "c8b7f5e1c86f151b51ca6bf62033d95d3e465316c91cf5aa23d5c833f7c8ef77"
+  },
+  "target_id": "proposition"
+}
