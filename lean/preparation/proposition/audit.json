@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Pure and rank-deficient states are included. The quotient is asserted when negativity is positive.",
+      "clause": "two_qubit_density",
+      "conclusion": "The proposition evaluates the three measures on one and the same input.",
+      "definitions": "Fin 2 × Fin 2 is the product computational basis of the complex two-qubit Hilbert space.",
+      "dependencies": "Mathlib finite complex matrices, positive semidefiniteness and trace.",
+      "hypotheses": "Positive semidefiniteness and complex trace one are exactly the conditions for a density operator.",
+      "nonvacuity": "Bell pure states have trace one and negativity one.",
+      "quantifiers": "All two-qubit density matrices are considered.",
+      "scope_and_credit": "Girard and Gour quantify over two-qubit states in Eq. (9).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The entry formula applies to arbitrary density ranks.",
+      "clause": "partial_transpose",
+      "conclusion": "The same subsystem is used in both partial transposes.",
+      "definitions": "The two second-factor indices are exchanged.",
+      "dependencies": "Matrix entries indexed by the product Fin 2 × Fin 2.",
+      "hypotheses": "Partial transposition preserves Hermiticity of the density matrix and of the first negative part.",
+      "nonvacuity": "The partial transpose of a Bell projector has negative spectrum.",
+      "quantifiers": "The entry formula applies at every row and column of the product basis.",
+      "scope_and_credit": "Girard and Gour define the iterated partial transpose in the text adjoining Eq. (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the first negative part is zero, both measures are zero.",
+      "clause": "negative_parts",
+      "conclusion": "The two trace coefficients agree with Eq. (1).",
+      "definitions": "The CFC negative part is the positive magnitude of the negative spectrum. Negativity takes twice the first trace. Binegativity adds the first trace to twice the trace after the second partial transpose and negative part.",
+      "dependencies": "Mathlib Hermitian functional calculus, matrix order and CFC negative part.",
+      "hypotheses": "Both negative parts have real trace, so taking Complex.re retains the trace.",
+      "nonvacuity": "For the example ρ₂ in Eq. (11), N = 3/8 and N₂ = 77/216.",
+      "quantifiers": "Both spectral operations apply to the same input density matrix.",
+      "scope_and_credit": "Girard and Gour, Eq. (1) and the preceding definition of negativity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Weights may be zero and rank-deficient states admit finite ensembles.",
+      "clause": "convex_roof_concurrence",
+      "conclusion": "The c parameter is the actual mixed-state concurrence of the input.",
+      "definitions": "The pure-state value is twice the norm of the determinant of the 2 × 2 amplitude matrix. The value on a density matrix is its convex roof.",
+      "dependencies": "Mathlib matrix outer products, complex norm, finite sums and real infimum.",
+      "hypotheses": "Weights are nonnegative. Taking the trace of the decomposition yields total weight one because each pure projector and the density matrix have trace one.",
+      "nonvacuity": "A finite spectral decomposition supplies an ensemble. All its competitors have nonnegative average concurrence.",
+      "quantifiers": "The infimum includes every finite ensemble of unit vectors representing the given density matrix.",
+      "scope_and_credit": "Standard two-qubit concurrence cited by Girard and Gour to Hill–Wootters and Wootters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The origin is the only feasible pair with ν = 0. On the physical domain the quotient lies between 0 and ν, so its continuous value there is 0 and equals binegativity.",
+      "clause": "equation_nine_left",
+      "conclusion": "The displayed quotient is a lower bound for binegativity.",
+      "definitions": "The denominator is (c + ν)² + 2c(1 − c). The leading factor is ν.",
+      "dependencies": "The three frozen definitions and real arithmetic. Eq. (5) and the attainment family supply mathematical context.",
+      "hypotheses": "For ν > 0, Eq. (5) gives ν ≤ c ≤ 1 and the denominator is positive.",
+      "nonvacuity": "The family in Eq. (10) attains this side at p = p_max in Appendix B. With c = 1/2 and ν = 3/8 Eq. (11) attains 77/216.",
+      "quantifiers": "The universal statement over density matrices is equivalent to the statement on each feasible fiber of (C,N).",
+      "scope_and_credit": "Girard and Gour, arXiv:1701.02724v3, p. 3, Eq. (9) left inequality. Eqs. (11) and (B2) independently verify the coefficient despite the typographical factor in Eq. (B3).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9c918d1af67a08616717732f7dbf5bf5efe78fab6ad6bba56332373c2fd63053",
+  "repository": "lean4human/L4H-20261208-100436-2479-GirardGourFixedConcurrenceNegativityBinegativityLower",
+  "reviewer_operation": "site-review-bxV1ktIrVwvn3ldwWgBYzpXVJDs3uVpY5IWB0wn6sZM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and its Chinese publication translation match Girard and Gour's lower inequality in Eq. (9) of arXiv:1701.02724v3. The quantifier over all two-qubit density matrices with positive negativity ranges over every state in each positive fiber of the stated pair. Positive semidefiniteness, trace one, the second-factor index transpose, both trace coefficients, and the finite convex roof have the source meanings. The set in the infimum is nonempty by the spectral decomposition and bounded below by zero. For a feasible positive pair, the denominator is strictly positive. Subtracting the numerator of the fraction without the leading ν from the denominator gives (1 − c)(c − ν) ≥ 0, so the full expression lies in [0,ν] and extends to zero at the separable origin. Eq. (5) and Property 1 give the boundary interpretation. The p_max endpoint in Eq. (B2) gives the Eq. (9) value, and direct substitution at the Eq. (11) example gives 77/216. Eq. (B3) prints a factor of ν/2 on the left. The printed Eq. (9), the explicit example and the Appendix B calculation agree on ν. The cited equality family gives attainment and the source poses the universal inequality as a conjecture. The fixed TrureTuring results concern Eq. (8), the right side of Eq. (9), and deterministic LOCC.",
+  "source_digest": "74ed8d409c54b3346392d7bbd49a8f6ae1061c3126a793b22b84d0944fbaa7b8",
+  "target_id": "proposition"
+}
