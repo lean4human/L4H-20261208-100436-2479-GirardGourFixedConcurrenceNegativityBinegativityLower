@@ -1,0 +1,128 @@
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={The two-qubit binegativity bound at fixed concurrence and negativity},pdfauthor={Haobo Ma; The Omega Institute},pdfsubject={Quantum information; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% The title states the result and the question it answers.
+\title{The two-qubit binegativity bound at fixed concurrence and negativity}
+\author{Haobo Ma\\\small \href{https://orcid.org/0009-0008-4944-977X}{ORCID 0009-0008-4944-977X}
+\and The Omega Institute\\\small A project of ChronoAI Pte.\ Ltd., Singapore}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+% State the question, principal result, exact scope and proof idea.
+% Mention formal verification here only when it is part of the contribution.
+We prove the lower bound of Girard and Gour for the binegativity of two-qubit states at fixed concurrence and positive negativity. The negative eigenvector of the partial transpose reduces the inequality to a pair of scalar identities. We combine the convex-roof definition of concurrence with the known concurrence--negativity feasibility inequality. Lean verifies the exact frozen proposition.
+\end{abstract}
+
+\section{Introduction}
+% Explain the question, answer, significance and relation to previous work.
+% Cite a posed problem or borrowed result at its exact source location,
+% for example \cite[Theorem~1.2]{source}. Introduce notation as it is needed.
+
+For a two-qubit state $\rho$, let $\Gamma$ denote partial transpose on the second factor and $M_-=(|M|-M)/2$ the negative part of a Hermitian matrix. Write
+\[
+ n=2\operatorname{Tr}(\rho^\Gamma)_-,\qquad
+ N_2=\operatorname{Tr}(\rho^\Gamma)_-+
+       2\operatorname{Tr}\bigl((\rho^\Gamma)_-^\Gamma\bigr)_- .
+\]
+Let $c$ be the concurrence, the convex roof of twice the absolute determinant of the normalized pure-state coefficient matrix. Girard and Gour proposed lower and upper bounds at fixed $(c,n)$~\cite[Eq.~(9), p.~3]{source}. We treat their lower bound on the domain $n>0$.
+
+\section{Main result}
+% State the theorem early and give its complete proof. Add lemmas, examples,
+% further sections and appendices where the mathematical argument needs them.
+
+\begin{theorem}\label{thm:main}
+Every two-qubit density matrix with $n>0$ satisfies
+\[
+ N_2\ \ge\ \frac{n(c+n)(n+1)}{(c+n)^2+2c(1-c)} .
+\]
+\end{theorem}
+
+\begin{proof}
+The partial transpose is nonnegative on product vectors. Every two-dimensional subspace of $\mathbb C^2\otimes\mathbb C^2$ contains a nonzero product vector. To see this, identify vectors with $2\times2$ coefficient matrices. If a basis matrix is singular it gives such a vector. Otherwise the determinant of a pencil using both basis matrices has degree two and has a complex root. Consequently $\rho^\Gamma$ has at most one strictly negative eigenvalue. For $n>0$ it has exactly one, equal to $-n/2$. Its eigenvector is entangled.
+
+Local unitaries preserve all three quantities. For $n$ and $N_2$ this follows from unitary covariance of the negative part and the conjugated unitary on the transposed factor. For $c$ it follows from the determinant of the pure-state coefficient matrix and the induced bijection of ensembles. Use local Schmidt bases to write the negative eigenvector as $\psi=u|01\rangle-v|10\rangle$, where $u,v>0$ and $u^2+v^2=1$. Thus $(\rho^\Gamma)_-=(n/2)|\psi\rangle\langle\psi|$. The eigenvalues of $(|\psi\rangle\langle\psi|)^\Gamma$ are $u^2,v^2,uv,-uv$, giving $N_2=(n/2)(1+2uv)$. Sazim and Awasthi give this eigenvector relation in their study of binegativity~\cite[Eq.~(5)]{negvec}.
+
+Set $b=\rho_{01,01}$, $e=\rho_{10,10}$, $s=b+e$ and $w=2\operatorname{Re}\rho_{00,11}$. The two coordinates of the negative eigenvector equation give $(w/2)v=(b+n/2)u$ and $(w/2)u=(e+n/2)v$. Hence
+\[
+ w^2=4be+2ns+n^2,\qquad w=2uv(s+n),\qquad n\le w\le s+n .
+\]
+Positivity gives $w\le \rho_{00,00}+\rho_{11,11}$, so $s+w\le1$. Put $x=w-2\sqrt{be}$. Then $(w-n)^2-4be=2n(s+n-w)\ge0$, hence $x\ge n$. In each pure-state ensemble of $\rho$, the reverse triangle inequality for the two determinant terms, the triangle inequality and Cauchy--Schwarz bound the mean concurrence below by $2|\rho_{00,11}|-2\sqrt{be}\ge x$. Therefore $n\le x\le c\le1$.
+
+Let $D(t)=(t+n)^2+2t(1-t)$ and $F(t)=n(t+n)(n+1)/D(t)$. We have $D(t)>0$ on $[x,c]$. The two-qubit concurrence--negativity bound gives $(c+n)^2\le2n(n+1)$~\cite[Theorem~2]{feasible}. Consequently
+\[
+\begin{split}
+ (x+n)D(c)-(c+n)D(x)
+ &= (c-x)\bigl(2n(n+1)-(c+n)(x+n)\bigr)\ge0,\\
+ D(x)(s+n+w)-2(s+n)(x+n)(n+1)
+ &= (x^2-n^2)(1-s-w)\ge0 .
+\end{split}
+\]
+The second identity uses $2xw=x^2+n^2+2ns$, which follows from the expression for $w^2$. These inequalities give $F(c)\le F(x)\le n(s+n+w)/(2(s+n))=N_2$.
+\end{proof}
+
+% Optional supporting material:
+% - Give the scope of Lean verification or finite computations where relevant,
+%   with a pinned .lean link or the exact finite domain and method.
+% - Use a comparison/coverage table only when it helps explain several results.
+% - Add acknowledgements, consequences or open questions when they add content.
+% - Use \appendix for lengthy supporting proofs that the main text references.
+
+\section{Formal verification}
+The Lean proof checks the lower bound at the frozen target from Eq.~(9). The formalization uses the earlier 2478 concurrence--negativity comparison~\cite{prior}. The imported trace-distance modules are from Trureturing, Apache-2.0. The reused 2478 proof modules are CC BY 4.0. Lean 4.35.0 verifies \texttt{wishpool\_solution} with the standard three axioms. \href{https://lean4human.org/en/problems/L4H-20261208-100436-2479-GirardGourFixedConcurrenceNegativityBinegativityLower}{The topic page} records the frozen target and submission state.
+
+\paragraph{Contributions.} Haobo Ma used Lean4Human and its agents to conduct this study. A Heca Codex research agent (gpt-6.2-sol) developed and formalized the lower-bound proof. A Codex coordinator reviewed its source correspondence, checked the local Lean evidence and drafted this note. The research used Lean4Human Auto and Prove 2.17.1 and Lean 4.35.0. The Omega Institute workflow used a Heca research agent to formalize the eigenvector and convex-roof reductions and connect them to the verified feasibility constraint. The coordinator checked the result and drafted the paper. The Omega Institute is a project of ChronoAI Pte.\ Ltd., Singapore. The authors share responsibility for the accuracy of the manuscript and corrections. The submission account is \texttt{ElonSG}.
+
+\begin{thebibliography}{9}
+% Give checked bibliographic details. Use an actual DOI/arXiv identifier when
+% available, or an ISBN/stable URL with an entry number or version as needed.
+% OEIS entries, MathOverflow questions and problem collections may use URLs.
+\bibitem{source}
+Mark W. Girard and Gilad Gour. \emph{The binegativity of two qubits}.
+arXiv:1701.02724v3. \url{https://arxiv.org/abs/1701.02724v3}.
+\bibitem{negvec}
+Sk Sazim and Natasha Awasthi. \emph{Binegativity of two qubits under noise}.
+arXiv:1711.03717v2. \url{https://arxiv.org/abs/1711.03717v2}.
+\bibitem{feasible}
+Frank Verstraete, Koenraad Audenaert, Jeroen Dehaene and Bart De Moor.
+\emph{A comparison of the entanglement measures negativity and concurrence}.
+arXiv:quant-ph/0108021. \url{https://arxiv.org/abs/quant-ph/0108021}.
+\bibitem{prior}
+ElonSG and Lean4Human contributors. Lean proof of the two-qubit
+concurrence--negativity comparison in 2478.
+\href{https://github.com/lean4human/L4H-20261208-100435-2478-GirardGourFixedConcurrenceNegativityBinegativityLowerBound/pull/2}{Accepted proof PR}.
+\end{thebibliography}
+% Alternatively replace the thebibliography environment above with BibTeX:
+% \bibliographystyle{amsplain}
+% \bibliography{references}
+
+\smallskip
+% Our short notes use CC BY 4.0. For other manuscripts, use the authors'
+% actual approved licence and update the PDF metadata above accordingly.
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and The Omega Institute.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
+% Lean4Human-Zenodo-v1 {"title":"The two-qubit binegativity bound at fixed concurrence and negativity","abstract":"We prove the lower bound of Girard and Gour for the binegativity of two-qubit states at fixed concurrence and positive negativity. The negative eigenvector of the partial transpose reduces the inequality to a pair of scalar identities. We combine the convex-roof definition of concurrence with the known concurrence--negativity feasibility inequality. Lean verifies the exact frozen proposition.","authors":[{"given":"Haobo","family":"Ma","orcid":"0009-0008-4944-977X","contribution":"Used Lean4Human and its agents to select the question, develop the proof, verify the lower bound in Lean and write this note."}],"project_contribution":"The Omega Institute workflow used a Heca research agent to formalize the eigenvector and convex-roof reductions and connect them to the verified feasibility constraint. The coordinator checked the result and drafted the paper.","ai_use":"A Heca Codex research agent (gpt-6.2-sol) developed and formalized the lower-bound proof. A Codex coordinator reviewed its source correspondence, checked the local Lean evidence and drafted this note. The research used Lean4Human Auto and Prove 2.17.1 and Lean 4.35.0."}
